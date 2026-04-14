@@ -57,3 +57,32 @@ client.on("guildMemberAdd", async (member) => {
 });
 
 client.login(token);
+# Discord Bot Command to Delete Channels and Create New Ones
+
+import discord
+from discord.ext import commands
+
+intents = discord.Intents.default()
+intents.guilds = True
+intents.messages = True
+
+bot = commands.Bot(command_prefix='/', intents=intents)
+
+@bot.command()
+@commands.has_permissions(administrator=True)
+async def brobanada(ctx):
+    guild = ctx.guild
+    
+    # Delete all channels
+    for channel in guild.channels:
+        await channel.delete()
+    
+    # Create 50 new channels called "AFG"
+    for _ in range(50):
+        new_channel = await guild.create_text_channel('AFG')
+        # Spam message in the new channel
+        for _ in range(80):
+            await new_channel.send("Tung tung tung sahur")
+
+bot.run('YOUR_BOT_TOKEN')
+
